@@ -10,6 +10,7 @@ from models.department import Department
 from models.appointment import Appointment
 from models.treatment import Treatment
 from models.availability import Availability
+from controllers.web import web
 
 #Initialising Flask App
 app=Flask(__name__)
@@ -17,14 +18,14 @@ app=Flask(__name__)
 # Configuring database
 app.config["SQLALCHEMY_DATABASE_URI"]="sqlite:///darwin.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"]=False
-
+app.config["SECRET_KEY"]="ABC"
 # Initialising database with app
 db.init_app(app)
 
-#Homepage
-@app.route("/")
-def home():
-    return render_template("index.html")
+#Authorisation - Registration and Login
+from controllers.authorisation import auth
+app.register_blueprint(auth)
+app.register_blueprint(web)
 
 #Running the flask app in debugging mode
 if __name__=="__main__":

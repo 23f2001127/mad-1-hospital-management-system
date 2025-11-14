@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Darwin HMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            height: 100vh;
+            background: url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+        }
+        .content {
+            position: relative;
+            padding: 30px;
+        }
+        h1 {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="container content">
+        <h1>Contact Us</h1>
+        <p>Email: antareep576@gmail.com</p>
+        <p>Phone: 9163230952</p>
+    </div>
+</body>
+</html>
