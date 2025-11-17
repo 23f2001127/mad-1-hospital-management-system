@@ -12,7 +12,7 @@ from models.treatment import Treatment
 from models.availability import Availability
 from controllers.web import web
 
-#Initialising Flask App
+#Initialising Flask Application
 app=Flask(__name__)
 
 # Configuring database
