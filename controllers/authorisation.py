@@ -7,16 +7,16 @@ from models.doctor import Doctor
 from models.patient import Patient
 from flask_wtf import FlaskForm
 from wtforms import StringField,PasswordField,IntegerField
-from wtforms.validators import DataRequired,Length,NumberRange,Optional
+from wtforms.validators import DataRequired,Length,NumberRange,InputRequired
 
 #Registration Form
 class RegistrationForm(FlaskForm):
-    name=StringField("Full Name",validators=[DataRequired(),Length(min=2,max=100)])
-    age=IntegerField("Age",validators=[DataRequired(),NumberRange(min=1,max=120)])
-    username=StringField("Username",validators=[DataRequired(),Length(min=3,max=50)])
-    password=PasswordField("Password",validators=[DataRequired(),Length(min=5,max=100)])
-    contact=IntegerField("Contact Number",validators=[Optional(),Length(max=15)])
-    address=StringField("Address",validators=[Optional(),Length(max=200)])
+    name=StringField("Full Name",validators=[DataRequired(),Length(min=2,max=100,message="Name should be between 2 to 100 characters")])
+    age=IntegerField("Age",validators=[DataRequired(),NumberRange(min=1,max=120,message="Age must be between 1 and 120")])
+    username=StringField("Username",validators=[DataRequired(),Length(min=3,max=50,message="Username must be between 3 and 50 characters")])
+    password=PasswordField("Password",validators=[DataRequired(),Length(min=5,max=100,message="Password must be between 5 and 100 characters")])
+    contact=IntegerField("Contact Number",validators=[InputRequired(),NumberRange(min=1000000000,max=9999999999,message="Please enter a 10 digit contact number")])
+    address=StringField("Address",validators=[DataRequired(),Length(max=200,message="Address should not be longer than 200 characters")])
 
 #Initialising authorisation blueprint
 auth=Blueprint("auth", __name__)

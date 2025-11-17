@@ -48,6 +48,11 @@
     <div class="overlay"></div>
     <div class="container">
         <div class="form-box">
+        {% if error %}
+            <div class="alert alert-danger text-center">
+                {{ error }}
+            </div>
+        {% endif %}
             <h2>Login</h2>
             <form method="POST" action="{{ url_for('auth.login') }}">
                 <div class="mb-3">

@@ -7,6 +7,6 @@ class Patient(db.Model):
     age=db.Column(db.Integer,nullable=False)
     username=db.Column(db.String(50),unique=True,nullable=False)
     password=db.Column(db.String(100),nullable=False)
-    contact=db.Column(db.String(15))
+    contact=db.Column(db.Integer)
     address=db.Column(db.String(200))
     appointments=db.relationship('Appointment',backref='patient',lazy=True)
