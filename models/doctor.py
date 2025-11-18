@@ -10,3 +10,4 @@ class Doctor(db.Model):
     specialization_id=db.Column(db.Integer,db.ForeignKey('departments.id'))
     availability=db.relationship('Availability', backref='doctor', lazy=True)
     appointments=db.relationship('Appointment',backref='doctor',lazy=True)
+    is_blacklisted=db.Column(db.Boolean,default=False)

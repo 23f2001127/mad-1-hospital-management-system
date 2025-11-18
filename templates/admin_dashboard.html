@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Darwin HMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            height: 100vh;
+            background: url('{{ url_for("static", filename="Background Image.png") }}') 
+                        no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+        }
+
+        /* SAME BLACK BOX LIKE mod_pat */
+        .content-box {
+            position: relative;
+            background: rgba(0,0,0,0.65);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        /* ---- Summary Boxes ---- */
+        .summary-box-item {
+            padding: 20px;
+            border-radius: 12px;
+            color: white;
+            margin: 10px 0;
+        }
+
+        .summary-box-item p {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .box-blue  { background: rgba(0, 119, 204, 0.85); }
+        .box-red   { background: rgba(217, 83, 79, 0.85); }
+        .box-green { background: rgba(40, 167, 69, 0.85); }
+
+        /* ---- Feature Boxes ---- */
+        .feature-box {
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.25s;
+            cursor: pointer;
+            color: white;
+            font-weight: 500;
+        }
+
+        .feature-doctors {
+            background: rgba(111, 66, 193, 0.7);
+        }
+        .feature-doctors:hover {
+            background: rgba(111, 66, 193, 0.9);
+        }
+
+        .feature-dept {
+            background: rgba(255, 159, 26, 0.7);
+        }
+        .feature-dept:hover {
+            background: rgba(255, 159, 26, 0.9);
+        }
+
+        .feature-patients {
+            background: rgba(52, 152, 219, 0.7);
+        }
+        .feature-patients:hover {
+            background: rgba(52, 152, 219, 0.9);
+        }
+
+        .feature-appt {
+            background: rgba(231, 76, 60, 0.7);
+        }
+        .feature-appt:hover {
+            background: rgba(231, 76, 60, 0.9);
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="overlay"></div>
+
+    <div class="container">
+
+        <!-- CONTENT BOX (same as mod_pat) -->
+        <div class="content-box">
+
+            <!-- Logout Button -->
+            <div class="d-flex justify-content-end mb-3">
+                <a href="/logout" class="btn btn-danger">Logout</a>
+            </div>
+
+            <h1 class="text-center mb-4">Welcome Admin!</h1>
+
+            <!-- SUMMARY BOXES -->
+            <div class="row text-center">
+                
+                <div class="col-md-4">
+                    <div class="summary-box-item box-blue">
+                        <h4>Doctors Registered</h4>
+                        <p>{{ doctors_count }}</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="summary-box-item box-red">
+                        <h4>Patients Registered</h4>
+                        <p>{{ patients_count }}</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="summary-box-item box-green">
+                        <h4>Total Appointments</h4>
+                        <p>{{ appointments_count }}</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FEATURE GRID -->
+            <div class="row g-4 mt-2">
+
+                <div class="col-md-6">
+                    <a href="/admin_dashboard/mod_doc">
+                        <div class="feature-box feature-doctors">
+                            <h4>View & Edit Doctors</h4>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a href="/admin_dashboard/mod_dept">
+                        <div class="feature-box feature-dept">
+                            <h4>View & Edit Departments</h4>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a href="/admin_dashboard/mod_pat">
+                        <div class="feature-box feature-patients">
+                            <h4>View & Edit Patients</h4>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a href="/admin_dashboard/mod_appt">
+                        <div class="feature-box feature-appt">
+                            <h4>View & Edit Appointments</h4>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+
+        </div> <!-- END content-box -->
+
+    </div>
+
+</body>
+</html>

@@ -54,19 +54,19 @@ def login():
         if admin and check_password_hash(admin.password,password):
             session["role"]="admin"
             session["user_id"]=admin.id
-            return redirect(url_for("admin.dashboard"))
+            return redirect(url_for("web.admin_dashboard"))
 
         doctor=Doctor.query.filter_by(username=username).first()
         if doctor and check_password_hash(doctor.password,password):
             session["role"]="doctor"
             session["user_id"]=doctor.id
-            return redirect(url_for("doctor.dashboard"))
+            return redirect(url_for("web.doctor_dashboard"))
 
         patient=Patient.query.filter_by(username=username).first()
         if patient and check_password_hash(patient.password,password):
             session["role"]="patient"
             session["user_id"]=patient.id
-            return redirect(url_for("patient.dashboard"))
+            return redirect(url_for("web.patient_dashboard"))
 
         return render_template("login.html",error="Invalid username or password")
     return render_template("login.html")

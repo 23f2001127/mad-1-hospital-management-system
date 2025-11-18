@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Appointments - Darwin HMS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            height: 100vh;
+            background: url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+        }
+        .content-box {
+            position: relative;
+            background: rgba(0, 0, 0, 0.65);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+                .back-btn {
+            position: absolute;
+            left: 30px;
+            top: 20px;
+            padding: 8px 16px;
+            background: #4CAF50;  /* soft soothing green */
+            color: white;
+            border: none;
+            border-radius: 12px; /* squirkle shape similar to logout button */
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .back-btn:hover {
+            background: #43a047; /* subtle darken on hover */
+            transform: scale(1.05);
+            color: white;
+        }
+        .logout-btn {
+            position: absolute;
+            right: 30px;
+            top: 20px;
+        }
+        th, td {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="overlay"></div>
+
+    <div class="container">
+
+        <!-- BACK BUTTON -->
+        <a href="{{ url_for('web.admin_dashboard') }}" class="back-btn">
+            ← Back
+        </a>
+
+        <!-- LOGOUT -->
+        <a href="/logout" class="btn btn-danger logout-btn">Logout</a>
+
+        <div class="content-box">
+
+            <h1 class="text-center mb-4">Manage Appointments</h1>
+
+            <!-- TOP STATS STRIP -->
+            <div class="row text-center mb-4">
+
+                <div class="col-md-4">
+                    <div class="p-3 bg-primary rounded">
+                        <h4>Total Appointments</h4>
+                        <h2>{{ total_appointments }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="p-3 bg-success rounded">
+                        <h4>Completed</h4>
+                        <h2>{{ completed_appointments }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="p-3 bg-warning rounded">
+                        <h4>Upcoming</h4>
+                        <h2>{{ upcoming_appointments }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLE TITLE -->
+            <h3 class="mb-3">Appointments List</h3>
+
+            <!-- APPOINTMENTS TABLE -->
+            <div class="table-responsive">
+                <table class="table table-dark table-bordered table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th>Appointment ID</th>
+                            <th>Patient ID</th>
+                            <th>Doctor ID</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for appt in appointments %}
+                        <tr>
+                            <td>{{ appt.id }}</td>
+                            <td>{{ appt.patient_id }}</td>
+                            <td>{{ appt.doctor_id }}</td>
+                            <td>{{ appt.date }}</td>
+                            <td>{{ appt.time }}</td>
+
+                            {% if appt.status == "completed" %}
+                                <td class="text-success fw-bold">Completed</td>
+                            {% else %}
+                                <td class="text-warning fw-bold">Upcoming</td>
+                            {% endif %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

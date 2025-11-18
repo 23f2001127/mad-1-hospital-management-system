@@ -10,3 +10,4 @@ class Patient(db.Model):
     contact=db.Column(db.Integer)
     address=db.Column(db.String(200))
     appointments=db.relationship('Appointment',backref='patient',lazy=True)
+    is_blacklisted=db.Column(db.Boolean,default=False)

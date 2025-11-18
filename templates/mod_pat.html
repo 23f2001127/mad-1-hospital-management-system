@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Patients - Darwin HMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            height: 100vh;
+            background: url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+        }
+        .content-box {
+            position: relative;
+            background: rgba(0, 0, 0, 0.65);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        .logout-btn {
+            position: absolute;
+            right: 30px;
+            top: 20px;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 30px;
+            top: 20px;
+            padding: 8px 16px;
+            background: #4CAF50;  /* soft soothing green */
+            color: white;
+            border: none;
+            border-radius: 12px; /* squirkle shape similar to logout button */
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .back-btn:hover {
+            background: #43a047; /* subtle darken on hover */
+            transform: scale(1.05);
+            color: white;
+        }
+
+        th, td {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="overlay"></div>
+
+    <div class="container">
+
+        <!-- BACK BUTTON -->
+        <a href="{{ url_for('web.admin_dashboard') }}" class="back-btn">
+            ← Back
+        </a>
+
+        <!-- LOGOUT BUTTON -->
+        <a href="/logout" class="btn btn-danger logout-btn">Logout</a>
+
+        <div class="content-box">
+
+            <h1 class="text-center mb-4">Manage Patients</h1>
+
+            <!-- TOP STATS -->
+            <div class="row text-center mb-4">
+                <div class="col-md-6">
+                    <div class="p-3 bg-primary rounded">
+                        <h4>Registered Patients</h4>
+                        <h2>{{ total_patients }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="p-3 bg-danger rounded">
+                        <h4>Blacklisted Patients</h4>
+                        <h2>{{ blacklisted_patients }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE TITLE -->
+            <h3 class="mb-3">Patients List</h3>
+
+            <!-- SEARCH BAR -->
+            <form method="GET" class="row mb-4">
+                <div class="col-md-4">
+                    <input type="text" name="name" class="form-control" placeholder="Search by Name">
+                </div>
+
+                <div class="col-md-4">
+                    <input type="text" name="patient_id" class="form-control" placeholder="Search by Patient ID">
+                </div>
+
+                <div class="col-md-4">
+                    <input type="text" name="contact" class="form-control" placeholder="Search by Contact">
+                </div>
+
+                <div class="col-md-12 mt-3">
+                    <button class="btn btn-primary">Search</button>
+                </div>
+            </form>
+
+            <!-- PATIENTS TABLE -->
+            <div class="table-responsive">
+                <table class="table table-dark table-bordered table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Username</th>
+                            <th>Contact</th>
+                            <th>Address</th>
+                            <th>Update</th>
+                            <th>Blacklist</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for patient in patients %}
+                        <tr>
+                            <td>{{ patient.id }}</td>
+                            <td>{{ patient.name }}</td>
+                            <td>{{ patient.age }}</td>
+                            <td>{{ patient.username }}</td>
+                            <td>{{ patient.contact }}</td>
+                            <td>{{ patient.address }}</td>
+
+                            <td>
+                                <button class="btn btn-warning btn-sm"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#updatePatientModal{{ patient.id }}">
+                                    Update
+                                </button>
+                            </td>
+
+                            <td>
+                                <button class="btn btn-danger btn-sm"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#deletePatientModal{{ patient.id }}">
+                                    Blacklist
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- UPDATE MODAL -->
+                        <div class="modal fade" id="updatePatientModal{{ patient.id }}" tabindex="-1">
+                            <div class="modal-dialog">
+                                <div class="modal-content text-dark">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Update Patient</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+
+                                    <form method="POST" action="/admin_dashboard/update_patient/{{ patient.id }}">
+                                        <div class="modal-body">
+                                            <label>Name</label>
+                                            <input type="text" class="form-control" name="name" value="{{ patient.name }}" required>
+
+                                            <label class="mt-2">Age</label>
+                                            <input type="number" class="form-control" name="age" value="{{ patient.age }}" required>
+
+                                            <label class="mt-2">Username</label>
+                                            <input type="text" class="form-control" name="username" value="{{ patient.username }}" required>
+
+                                            <label class="mt-2">Contact</label>
+                                            <input type="number" class="form-control" name="contact" value="{{ patient.contact }}" required>
+
+                                            <label class="mt-2">Address</label>
+                                            <textarea class="form-control" name="address" required>{{ patient.address }}</textarea>
+                                        </div>
+
+                                        <div class="modal-footer">
+                                            <button type="submit" class="btn btn-success">Update</button>
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DELETE MODAL -->
+                        <div class="modal fade" id="deletePatientModal{{ patient.id }}" tabindex="-1">
+                            <div class="modal-dialog">
+                                <div class="modal-content text-dark">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Confirm Removal</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+
+                                    <div class="modal-body">
+                                        This action is <strong>irreversible</strong>. Are you sure you want to blacklist this patient?
+                                    </div>
+
+                                    <div class="modal-footer">
+                                        <a href="/admin_dashboard/delete_patient/{{ patient.id }}" class="btn btn-danger">
+                                            Yes, Blacklist
+                                        </a>
+                                        <button class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
