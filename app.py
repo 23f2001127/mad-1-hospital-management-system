@@ -10,7 +10,9 @@ from models.department import Department
 from models.appointment import Appointment
 from models.treatment import Treatment
 from models.availability import Availability
+from controllers.authorisation import auth
 from controllers.web import web
+from controllers.doctor import doctor_bp
 
 #Initialising Flask Application
 app=Flask(__name__)
@@ -26,6 +28,7 @@ db.init_app(app)
 from controllers.authorisation import auth
 app.register_blueprint(auth)
 app.register_blueprint(web)
+app.register_blueprint(doctor_bp)
 
 #Running the flask app in debugging mode
 if __name__=="__main__":

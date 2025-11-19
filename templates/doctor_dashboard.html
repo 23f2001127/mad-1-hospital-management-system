@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Doctor Dashboard - Darwin HMS</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      height:100vh;
+      background: url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+    }
+    .overlay{
+      position: fixed; inset:0; 
+      background: rgba(0,0,0,0.35);
+    }
+    .main-box{
+      background: rgba(0,0,0,0.65);
+      padding: 32px;
+      border-radius: 14px;
+      margin-top: 36px;
+    }
+    .top-right-logout{
+      position:absolute;
+      right:30px;
+      top:20px;
+    }
+    .summary-card{
+      border-radius:12px;
+      padding:18px;
+      color:white;
+    }
+    .card-count{
+      font-size: 30px;
+      font-weight:700;
+      margin:6px 0 0;
+    }
+    .feature-box{
+      padding:22px;
+      border-radius:12px;
+      text-align:center;
+      cursor:pointer;
+      color:white;
+      transition:.18s;
+    }
+    .feature-box:hover{
+      transform: translateY(-3px);
+    }
+    .feat-view      { background: rgba(111,66,193,0.75); }
+    .feat-upcoming  { background: rgba(0,123,255,0.75); }
+    .feat-availability { background: rgba(40,167,69,0.75); }
+    .feat-profile   { background: rgba(255,159,26,0.80); }
+    a.feature-link{
+      color:white;
+      text-decoration:none;
+      display:block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay"></div>
+
+  <div class="container position-relative">
+
+    <!-- Logout top-right -->
+    <a href="/logout" class="btn btn-danger top-right-logout">Logout</a>
+
+    <div class="main-box">
+
+      <!-- FIXED WELCOME MESSAGE -->
+      <h1 class="text-center mb-3">Welcome {{ doctor.name }}!</h1>
+
+      <!-- summary strip -->
+      <div class="row text-center mb-4 gx-3">
+        <div class="col-md-6">
+          <div class="summary-card" style="background: rgba(40,167,69,0.85);">
+            <h5>Appointments Completed</h5>
+            <div class="card-count">{{ completed_count }}</div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="summary-card" style="background: rgba(0,123,255,0.85);">
+            <h5>Upcoming Appointments</h5>
+            <div class="card-count">{{ upcoming_count }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- action boxes -->
+      <div class="row g-4">
+
+        <div class="col-md-6">
+          <a class="feature-link" href="{{ url_for('doctor.doctor_past') }}">
+            <div class="feature-box feat-view">
+              <h4>View Past Appointments</h4>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-6">
+          <a class="feature-link" href="{{ url_for('doctor.doctor_upcoming') }}">
+            <div class="feature-box feat-upcoming">
+              <h4>View & Edit Upcoming Appointments</h4>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-6">
+          <a class="feature-link" href="{{ url_for('doctor.doctor_availability') }}">
+            <div class="feature-box feat-availability">
+              <h4>View & Edit Availability</h4>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-6">
+          <a class="feature-link" href="{{ url_for('doctor.doctor_profile') }}">
+            <div class="feature-box feat-profile">
+              <h4>View & Edit Profile</h4>
+            </div>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

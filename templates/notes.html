@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes - Darwin HMS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: url('{{ url_for("static", filename="Background Image.png") }}')
+                        no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); }
+        .content-box {
+            background: rgba(0,0,0,0.65);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        .back-btn {
+            position: absolute;
+            left: 30px; top: 20px;
+            padding: 8px 16px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 12px;
+            text-decoration: none;
+        }
+        .back-btn:hover { background: #43a047; transform: scale(1.05); }
+    </style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+    <a href="{{ back_url }}" class="back-btn">← Back</a>
+
+    <div class="content-box">
+
+        <h2 class="text-center mb-4">Doctor Notes</h2>
+
+        <p><strong>Appointment ID:</strong> {{ appointment.id }}</p>
+        <p><strong>Patient:</strong> {{ appointment.patient.name }}</p>
+
+        <hr>
+
+        <h4>Notes</h4>
+        <p style="white-space: pre-line;">
+            {% if appointment.treatment and appointment.treatment.notes %}
+                {{ appointment.treatment.notes }}
+            {% else %}
+                <em>No notes added yet.</em>
+            {% endif %}
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

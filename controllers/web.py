@@ -6,9 +6,9 @@ from models.patient import Patient
 from models.department import Department
 from models.appointment import Appointment
 from sqlalchemy import or_, func
+from werkzeug.security import generate_password_hash
 
 web = Blueprint('web', __name__)
-
 
 # ------------------------------
 # Public pages
@@ -132,7 +132,8 @@ def mod_doc_add():
     specialisation = request.form.get('specialisation')
     username = request.form.get('username')
     password = request.form.get('password')
-
+    hashed = generate_password_hash(password)
+    
     if not (name and age and username and password):
         flash("Please fill all required fields", "danger")
         return redirect(url_for('web.mod_doc'))
@@ -146,11 +147,11 @@ def mod_doc_add():
             db.session.commit()
 
     new_doc = Doctor(
-        name=name,
-        age=int(age),
-        username=username,
-        password=password,
-        specialization_id=dep.id if dep else None
+    name=name,
+    age=int(age),
+    username=username,
+    password=hashed,     
+    specialization_id=dep.id if dep else None
     )
     db.session.add(new_doc)
     db.session.commit()

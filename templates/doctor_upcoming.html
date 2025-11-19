@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Manage Upcoming - Darwin HMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body{ height:100vh; background: url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed; background-size:cover; color:white; }
+    .overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.35); }
+    .content-box{ background: rgba(0,0,0,0.65); padding:20px; border-radius:12px; margin-top:30px; }
+    .back-btn{ position:absolute; left:30px; top:20px; padding:8px 16px; background:#4CAF50; color:white; border-radius:12px; text-decoration:none; }
+    th, td{ color:white; }
+    .btn-small { padding:.35rem .5rem; font-size:.85rem; }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="container position-relative">
+    <a href="/doctor_dashboard" class="back-btn">← Back</a>
+
+    <div class="content-box">
+      <h2 class="text-center mb-3">Manage Upcoming Appointments</h2>
+
+      <div class="table-responsive">
+        <table class="table table-dark table-striped align-middle">
+          <thead>
+            <tr>
+              <th>ID</th><th>Date</th><th>Time</th><th>Patient ID</th><th>Patient</th><th>Age</th><th>Contact</th>
+              <th>Diagnosis</th><th>Prescription</th><th>Notes</th><th>Status</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for appt in upcoming_appointments %}
+            <tr>
+              <td>{{ appt.id }}</td>
+              <td>{{ appt.date }}</td>
+              <td>{{ appt.time }}</td>
+              <td>{{ appt.patient.id }}</td>
+              <td>{{ appt.patient.name }}</td>
+              <td>{{ appt.patient.age }}</td>
+              <td>{{ appt.patient.contact }}</td>
+
+              <td>
+                <a class="btn btn-sm btn-outline-light btn-small" href="/doctor/add_diagnosis/{{ appt.id }}">Add</a>
+              </td>
+
+              <td>
+                <a class="btn btn-sm btn-outline-light btn-small" href="/doctor/add_prescription/{{ appt.id }}">Add</a>
+              </td>
+
+              <td>
+                <a class="btn btn-sm btn-outline-light btn-small" href="/doctor/add_notes/{{ appt.id }}">Add</a>
+              </td>
+
+              <td>{{ appt.status }}</td>
+
+              <td>
+                <!-- Form to update status quickly -->
+                <form method="POST" action="/doctor/update_status/{{ appt.id }}" class="d-inline">
+                  <input type="hidden" name="status" value="Completed">
+                  <button type="submit" class="btn btn-success btn-small">Completed</button>
+                </form>
+
+                <form method="POST" action="/doctor/update_status/{{ appt.id }}" class="d-inline ms-1">
+                  <input type="hidden" name="status" value="Cancelled">
+                  <button type="submit" class="btn btn-danger btn-small">Cancelled</button>
+                </form>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="12" class="text-center">No upcoming appointments.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

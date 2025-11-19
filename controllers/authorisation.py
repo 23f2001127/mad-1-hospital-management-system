@@ -60,7 +60,7 @@ def login():
         if doctor and check_password_hash(doctor.password,password):
             session["role"]="doctor"
             session["user_id"]=doctor.id
-            return redirect(url_for("web.doctor_dashboard"))
+            return redirect(url_for("doctor.doctor_dashboard"))
 
         patient=Patient.query.filter_by(username=username).first()
         if patient and check_password_hash(patient.password,password):
