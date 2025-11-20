@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Past Appointments - Darwin HMS</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
@@ -26,35 +27,42 @@
         <table class="table table-dark table-striped align-middle">
           <thead>
             <tr>
-              <th>Appt ID</th><th>Date</th><th>Time</th><th>Patient ID</th><th>Patient Name</th><th>Age</th><th>Contact</th>
+              <th>Appt ID</th><th>Date</th><th>Time</th>
+              <th>Patient ID</th><th>Patient Name</th><th>Age</th><th>Contact</th>
               <th>Diagnosis</th><th>Prescription</th><th>Notes</th><th>Patient History</th>
             </tr>
           </thead>
+
           <tbody>
-            {% for appt in past_appointments %}
+            {% for e in entries %}
             <tr>
-              <td>{{ appt.id }}</td>
-              <td>{{ appt.date }}</td>
-              <td>{{ appt.time }}</td>
-              <td>{{ appt.patient.id }}</td>
-              <td>{{ appt.patient.name }}</td>
-              <td>{{ appt.patient.age }}</td>
-              <td>{{ appt.patient.contact }}</td>
+              <td>{{ e.appointment.id }}</td>
+              <td>{{ e.appointment.date.strftime('%Y-%m-%d') }}</td>
+              <td>{{ e.appointment.time.strftime('%H:%M') }}</td>
+
+              <td>{{ e.patient.id }}</td>
+              <td>{{ e.patient.name }}</td>
+              <td>{{ e.patient.age }}</td>
+              <td>{{ e.patient.contact }}</td>
 
               <td>
-                <a class="btn btn-sm btn-outline-light small-btn" href="/doctor/diagnosis/{{ appt.id }}">View</a>
+                <a class="btn btn-sm btn-outline-light small-btn"
+                   href="/doctor/diagnosis/{{ e.appointment.id }}">View</a>
               </td>
 
               <td>
-                <a class="btn btn-sm btn-outline-light small-btn" href="/doctor/prescription/{{ appt.id }}">View</a>
+                <a class="btn btn-sm btn-outline-light small-btn"
+                   href="/doctor/prescription/{{ e.appointment.id }}">View</a>
               </td>
 
               <td>
-                <a class="btn btn-sm btn-outline-light small-btn" href="/doctor/notes/{{ appt.id }}">View</a>
+                <a class="btn btn-sm btn-outline-light small-btn"
+                   href="/doctor/notes/{{ e.appointment.id }}">View</a>
               </td>
 
               <td>
-                <a class="btn btn-sm btn-info small-btn" href="/doctor/patient_history/{{ appt.patient.id }}">History</a>
+                <a class="btn btn-sm btn-info small-btn"
+                   href="/doctor/patient_history/{{ e.patient.id }}">History</a>
               </td>
             </tr>
             {% else %}

@@ -66,7 +66,7 @@ def login():
         if patient and check_password_hash(patient.password,password):
             session["role"]="patient"
             session["user_id"]=patient.id
-            return redirect(url_for("web.patient_dashboard"))
+            return redirect(url_for("patient.patient_dashboard"))
 
         return render_template("login.html",error="Invalid username or password")
     return render_template("login.html")

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Schedule Appointment - Darwin HMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body{ background:url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed; background-size:cover; color:white; height:100vh; }
+    .overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.35); }
+    .content-box{ background:rgba(0,0,0,0.65); padding:20px; margin-top:30px; border-radius:12px; }
+    .back-btn{ position:absolute; left:30px; top:20px; padding:8px 16px; background:#4CAF50; color:white; border-radius:12px; text-decoration:none; }
+    .top-right-logout{ position:absolute; right:30px; top:20px; }
+    .slot-btn{ width:100%; padding:8px; border-radius:8px; font-weight:600; border:none; cursor:pointer; }
+    .slot-available{ background:#4CAF50; color:white; }        /* green */
+    .slot-unavailable{ background:#b22222; color:white; }      /* red (cannot click) */
+    .slot-engaged{ background:#6a1b9a; color:white; }          /* purple (other patient booked) */
+    .slot-booked{ background:#1976d2; color:white; }           /* blue (this patient's booked slot) */
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="container position-relative">
+    <a class="back-btn" href="{{ url_for('patient.patient_schedule') }}">← Back</a>
+    <a href="/logout" class="btn btn-danger top-right-logout">Logout</a>
+
+    <div class="content-box">
+      <h2 class="text-center mb-3">Schedule with Dr. {{ doctor.name if doctor else '' }}</h2>
+
+      {% if not doctor %}
+        <!-- Show doctor list plus search (reusing patient_doctors idea) -->
+        <p class="text-muted">Select a doctor to view availability</p>
+        <div class="table-responsive">
+          <table class="table table-dark table-hover">
+            <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Action</th></tr></thead>
+            <tbody>
+              {% for d in doctors %}
+              <tr>
+                <td>{{ d.id }}</td>
+                <td>{{ d.name }}</td>
+                <td>{{ d.specialisation }}</td>
+                <td><a href="{{ url_for('patient.patient_schedule_doctor', doctor_id=d.id) }}" class="btn btn-sm btn-primary">View slots</a></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <!-- Availability grid for this doctor -->
+        <p class="text-center mb-3">Click an available slot to book. Green = available, Red = unavailable, Purple = engaged, Blue = your booked slot</p>
+
+        <div class="table-responsive">
+          <table class="table table-dark table-bordered text-center align-middle">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>10:00–11:00</th>
+                <th>11:00–12:00</th>
+                <th>12:00–13:00</th>
+                <th>13:00–14:00</th>
+                <th>17:00–18:00</th>
+                <th>18:00–19:00</th>
+                <th>19:00–20:00</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for day in days %}
+              <tr>
+                <td><strong>{{ day.weekday }}</strong><br>{{ day.date_str }}</td>
+
+                {% for slot in day.slots %}
+                <td>
+                  {% if slot.state == 'unavailable' %}
+                    <button class="slot-btn slot-unavailable" disabled>Unavailable</button>
+                  {% elif slot.state == 'engaged' %}
+                    <button class="slot-btn slot-engaged" disabled>Engaged</button>
+                  {% elif slot.state == 'booked' %}
+                    <form method="POST" action="{{ url_for('patient.reschedule_commit', appt_id=slot.appt_id) }}">
+                      <input type="hidden" name="date" value="{{ day.date_str }}">
+                      <input type="hidden" name="start_time" value="{{ slot.start_time }}">
+                      <button class="slot-btn slot-booked" type="submit">Your booking</button>
+                    </form>
+                  {% elif slot.state == 'available' %}
+                    <form method="POST" action="{{ url_for('patient.patient_book', doctor_id=doctor.id) }}">
+                      <input type="hidden" name="date" value="{{ day.date_str }}">
+                      <input type="hidden" name="start_time" value="{{ slot.start_time }}">
+                      <button class="slot-btn slot-available" type="submit">Book</button>
+                    </form>
+                  {% endif %}
+                </td>
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

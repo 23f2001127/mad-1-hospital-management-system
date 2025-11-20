@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Treatment Details - Darwin HMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body{ background:url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed; background-size:cover; color:white; height:100vh; }
+    .overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.35); }
+    .content-box{ background:rgba(0,0,0,0.65); padding:20px; margin-top:30px; border-radius:12px; }
+    .back-btn{ position:absolute; left:30px; top:20px; padding:8px 16px; background:#4CAF50; color:white; border-radius:12px; text-decoration:none; }
+    .top-right-logout{ position:absolute; right:30px; top:20px; }
+    pre{ white-space:pre-wrap; color:#ddd; background:transparent; border:none; }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="container position-relative">
+    <a class="back-btn" href="{{ url_for('patient.patient_appointments') }}">← Back</a>
+    <a href="/logout" class="btn btn-danger top-right-logout">Logout</a>
+
+    <div class="content-box">
+      <h2 class="mb-3">Treatment Details</h2>
+      <h5>Appointment #{{ appt.id }} — Dr. {{ appt.doctor.name }} — {{ appt.date.strftime("%Y-%m-%d") }}</h5>
+
+      {% if kind == 'diagnosis' %}
+        <h4 class="mt-3">Diagnosis</h4>
+        <pre>{{ treatment.diagnosis or "No diagnosis recorded." }}</pre>
+      {% elif kind == 'prescription' %}
+        <h4 class="mt-3">Prescription</h4>
+        <pre>{{ treatment.prescription or "No prescription recorded." }}</pre>
+      {% elif kind == 'notes' %}
+        <h4 class="mt-3">Notes</h4>
+        <pre>{{ treatment.notes or "No notes recorded." }}</pre>
+      {% else %}
+        <p>Unknown detail type.</p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

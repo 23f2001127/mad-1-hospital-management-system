@@ -266,3 +266,173 @@ def doctor_profile():
     # GET
     dept_name = doc.department.name if getattr(doc, "department", None) else ""
     return render_template("doctor_profile.html", doctor=doc, specialization=dept_name)
+
+# -------------------------
+# Add Diagnosis
+# -------------------------
+@doctor_bp.route("/doctor/add_diagnosis/<int:appt_id>", methods=["GET", "POST"])
+def add_diagnosis(appt_id):
+    doc = _get_doctor()
+    if not doc:
+        flash("Doctor not identified.", "danger")
+        return redirect(url_for("web.login"))
+
+    appt = Appointment.query.get_or_404(appt_id)
+
+    if request.method == "POST":
+        diagnosis = request.form.get("diagnosis", "")
+
+        treatment = Treatment.query.filter_by(appointment_id=appt.id).first()
+        if not treatment:
+            treatment = Treatment(
+                appointment_id=appt.id,
+                diagnosis=diagnosis,
+                prescription="",
+                notes=""
+            )
+            db.session.add(treatment)
+        else:
+            treatment.diagnosis = diagnosis
+
+        db.session.commit()
+        flash("Diagnosis added successfully!", "success")
+        return redirect(url_for("doctor.doctor_upcoming"))
+
+    return render_template("add_diagnosis.html", appointment=appt, doctor=doc)
+
+# -------------------------
+# Add Prescription
+# -------------------------
+@doctor_bp.route("/doctor/add_prescription/<int:appt_id>", methods=["GET", "POST"])
+def add_prescription(appt_id):
+    doc = _get_doctor()
+    if not doc:
+        flash("Doctor not identified.", "danger")
+        return redirect(url_for("web.login"))
+
+    appt = Appointment.query.get_or_404(appt_id)
+
+    if request.method == "POST":
+        prescription = request.form.get("prescription", "")
+
+        treatment = Treatment.query.filter_by(appointment_id=appt.id).first()
+        if not treatment:
+            treatment = Treatment(
+                appointment_id=appt.id,
+                diagnosis="",
+                prescription=prescription,
+                notes=""
+            )
+            db.session.add(treatment)
+        else:
+            treatment.prescription = prescription
+
+        db.session.commit()
+        flash("Prescription added successfully!", "success")
+        return redirect(url_for("doctor.doctor_upcoming"))
+
+    return render_template("add_prescription.html", appointment=appt, doctor=doc)
+
+# -------------------------
+# Add Notes
+# -------------------------
+@doctor_bp.route("/doctor/add_notes/<int:appt_id>", methods=["GET", "POST"])
+def add_notes(appt_id):
+    doc = _get_doctor()
+    if not doc:
+        flash("Doctor not identified.", "danger")
+        return redirect(url_for("web.login"))
+
+    appt = Appointment.query.get_or_404(appt_id)
+
+    if request.method == "POST":
+        notes = request.form.get("notes", "")
+
+        treatment = Treatment.query.filter_by(appointment_id=appt.id).first()
+        if not treatment:
+            treatment = Treatment(
+                appointment_id=appt.id,
+                diagnosis="",
+                prescription="",
+                notes=notes
+            )
+            db.session.add(treatment)
+        else:
+            treatment.notes = notes
+
+        db.session.commit()
+        flash("Notes added successfully!", "success")
+        return redirect(url_for("doctor.doctor_upcoming"))
+
+    return render_template("add_notes.html", appointment=appt, doctor=doc)
+
+@doctor_bp.route("/doctor/diagnosis/<int:appt_id>")
+def view_diagnosis(appt_id):
+    doc = _get_doctor()
+    if not doc:
+        flash("Doctor not identified.", "danger")
+        return redirect(url_for("web.login"))
+
+    appt = Appointment.query.get_or_404(appt_id)
+    treatment = appt.treatment
+
+    diagnosis = treatment.diagnosis if (treatment and treatment.diagnosis) else "No diagnosis added."
+
+    return render_template("view_diagnosis.html",
+                           doctor=doc,
+                           appointment=appt,
+                           diagnosis=diagnosis)
+
+@doctor_bp.route("/doctor/prescription/<int:appt_id>")
+def view_prescription(appt_id):
+    doc = _get_doctor()
+    if not doc:
+        flash("Doctor not identified.", "danger")
+        return redirect(url_for("web.login"))
+
+    appt = Appointment.query.get_or_404(appt_id)
+    treatment = appt.treatment
+
+    prescription = treatment.prescription if (treatment and treatment.prescription) else "No prescription added."
+
+    return render_template("view_prescription.html",
+                           doctor=doc,
+                           appointment=appt,
+                           prescription=prescription)
+
+@doctor_bp.route("/doctor/notes/<int:appt_id>")
+def view_notes(appt_id):
+    doc = _get_doctor()
+    if not doc:
+        flash("Doctor not identified.", "danger")
+        return redirect(url_for("web.login"))
+
+    appt = Appointment.query.get_or_404(appt_id)
+    treatment = appt.treatment
+
+    notes = treatment.notes if (treatment and treatment.notes) else "No notes added."
+
+    return render_template("view_notes.html",
+                           doctor=doc,
+                           appointment=appt,
+                           notes=notes)
+
+@doctor_bp.route("/doctor/patient_history/<int:patient_id>")
+def patient_history(patient_id):
+    doc = _get_doctor()
+    if not doc:
+        flash("Doctor not identified.", "danger")
+        return redirect(url_for("web.login"))
+
+    patient = Patient.query.get_or_404(patient_id)
+
+    # Only appointments with THIS doctor
+    appts = Appointment.query.filter_by(
+        doctor_id=doc.id,
+        patient_id=patient.id
+    ).order_by(Appointment.date.asc(), Appointment.time.asc()).all()
+
+    return render_template("patient_history.html",
+                           doctor=doc,
+                           patient=patient,
+                           appointments=appts)

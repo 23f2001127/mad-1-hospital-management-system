@@ -1,89 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patient History - Darwin HMS</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-        body {
-            background: url('{{ url_for("static", filename="Background Image.png") }}')
-                        no-repeat center center fixed;
-            background-size: cover;
-            color: white;
-        }
-        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); }
-        .content-box {
-            background: rgba(0,0,0,0.65);
-            padding: 25px;
-            border-radius: 15px;
-            margin-top: 30px;
-        }
-        .back-btn {
-            position: absolute;
-            left: 30px; top: 20px;
-            padding: 8px 16px;
-            background: #4CAF50;
-            color: white;
-            border-radius: 12px;
-            text-decoration: none;
-        }
-        .back-btn:hover { background: #43a047; transform: scale(1.05); }
-        th, td { color: white; }
-    </style>
+<meta charset="utf-8" />
+<title>Patient History - Darwin HMS</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body{ background:url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed; background-size:cover; color:white; height:100vh; }
+  .overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.35); }
+  .box{ background:rgba(0,0,0,0.65); padding:20px; border-radius:12px; margin-top:40px; }
+  .back-btn{ position:absolute; left:30px; top:20px; background:#4CAF50; padding:8px 16px; border-radius:12px; color:white; text-decoration:none; }
+  th,td{ color:white; }
+</style>
 </head>
-
 <body>
-
 <div class="overlay"></div>
+<div class="container position-relative">
 
-<div class="container">
+<a href="/doctor_dashboard" class="back-btn">← Back</a>
 
-    <a href="{{ back_url }}" class="back-btn">← Back</a>
+<div class="box">
+  <h2 class="text-center">Patient History: {{ patient.name }}</h2>
 
-    <div class="content-box">
-
-        <h2 class="text-center mb-4">Patient History</h2>
-
-        <h4>{{ patient.name }} (ID: {{ patient.id }})</h4>
-        <p>Age: {{ patient.age }} | Contact: {{ patient.contact }}</p>
-
-        <hr>
-
-        <h4>All Visits</h4>
-
-        <div class="table-responsive mt-3">
-            <table class="table table-dark table-bordered table-striped">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Date</th>
-                        <th>Time</th>
-                        <th>Diagnosis</th>
-                        <th>Prescription</th>
-                        <th>Notes</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for visit in visits %}
-                    <tr>
-                        <td>{{ loop.index }}</td>
-                        <td>{{ visit.date }}</td>
-                        <td>{{ visit.time }}</td>
-                        <td>{{ visit.diagnosis or "-" }}</td>
-                        <td>{{ visit.prescription or "-" }}</td>
-                        <td>{{ visit.notes or "-" }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-
-    </div>
+  <div class="table-responsive mt-3">
+    <table class="table table-dark table-striped align-middle">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Appt ID</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Patient ID</th>
+          <th>Name</th>
+          <th>Diagnosis</th>
+          <th>Prescription</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in appointments %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ a.id }}</td>
+          <td>{{ a.date }}</td>
+          <td>{{ a.time }}</td>
+          <td>{{ patient.id }}</td>
+          <td>{{ patient.name }}</td>
+          <td><a class="btn btn-sm btn-info" href="/doctor/diagnosis/{{ a.id }}">View</a></td>
+          <td><a class="btn btn-sm btn-primary" href="/doctor/prescription/{{ a.id }}">View</a></td>
+          <td><a class="btn btn-sm btn-secondary" href="/doctor/notes/{{ a.id }}">View</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="text-center">No history found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 
 </div>
-
+</div>
 </body>
 </html>

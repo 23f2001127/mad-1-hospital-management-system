@@ -16,7 +16,7 @@
 <body>
   <div class="overlay"></div>
   <div class="container position-relative">
-    <a href="/doctor_dashboard" class="back-btn">← Back</a>
+    <a href="{{ url_for('doctor.doctor_dashboard') }}" class="back-btn">← Back</a>
 
     <div class="content-box">
       <h2 class="text-center mb-3">Manage Upcoming Appointments</h2>
@@ -30,7 +30,7 @@
             </tr>
           </thead>
           <tbody>
-            {% for appt in upcoming_appointments %}
+            {% for appt in appointments %}
             <tr>
               <td>{{ appt.id }}</td>
               <td>{{ appt.date }}</td>
@@ -40,29 +40,35 @@
               <td>{{ appt.patient.age }}</td>
               <td>{{ appt.patient.contact }}</td>
 
+              <!-- Add Diagnosis -->
               <td>
-                <a class="btn btn-sm btn-outline-light btn-small" href="/doctor/add_diagnosis/{{ appt.id }}">Add</a>
+                <a class="btn btn-sm btn-outline-light btn-small"
+                   href="{{ url_for('doctor.add_diagnosis', appt_id=appt.id) }}">Add</a>
               </td>
 
+              <!-- Add Prescription -->
               <td>
-                <a class="btn btn-sm btn-outline-light btn-small" href="/doctor/add_prescription/{{ appt.id }}">Add</a>
+                <a class="btn btn-sm btn-outline-light btn-small"
+                   href="{{ url_for('doctor.add_prescription', appt_id=appt.id) }}">Add</a>
               </td>
 
+              <!-- Add Notes -->
               <td>
-                <a class="btn btn-sm btn-outline-light btn-small" href="/doctor/add_notes/{{ appt.id }}">Add</a>
+                <a class="btn btn-sm btn-outline-light btn-small"
+                   href="{{ url_for('doctor.add_notes', appt_id=appt.id) }}">Add</a>
               </td>
 
               <td>{{ appt.status }}</td>
 
+              <!-- Status Update Buttons -->
               <td>
-                <!-- Form to update status quickly -->
-                <form method="POST" action="/doctor/update_status/{{ appt.id }}" class="d-inline">
-                  <input type="hidden" name="status" value="Completed">
+                <form method="POST" action="{{ url_for('doctor.update_appointment', appt_id=appt.id) }}" class="d-inline">
+                  <input type="hidden" name="status" value="completed">
                   <button type="submit" class="btn btn-success btn-small">Completed</button>
                 </form>
 
-                <form method="POST" action="/doctor/update_status/{{ appt.id }}" class="d-inline ms-1">
-                  <input type="hidden" name="status" value="Cancelled">
+                <form method="POST" action="{{ url_for('doctor.update_appointment', appt_id=appt.id) }}" class="d-inline ms-1">
+                  <input type="hidden" name="status" value="cancelled">
                   <button type="submit" class="btn btn-danger btn-small">Cancelled</button>
                 </form>
               </td>
