@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Darwin Hospital Management System</title>
-
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
     <style>
         body {
             margin: 0;
@@ -113,14 +114,13 @@
 <body>
     <div class="overlay"></div>
 
-    <!-- Top Navigation -->
     <div class="top-menu">
         <a href="{{ url_for('web.about_us') }}">About Us</a>
         <a href="{{ url_for('web.services') }}">Services</a>
         <a href="{{ url_for('web.contact_us') }}">Contact Us</a>
     </div>
 
-    <!-- Center Content -->
+    
     <div class="content">
         <h1>Welcome To Darwin. A Comprehensive Hospital Management System</h1>
         <h2>Helping To Make Life Easier for Doctors and Patients alike.</h2>
@@ -129,10 +129,10 @@
         <a href="{{ url_for('web.login') }}"><button class="btn">Login</button></a>
     </div>
 
-    <!-- Footer -->
+    
     <div class="footer">© 2025 Darwin HMS. All Rights Reserved.</div>
 
-    <!-- Marquee -->
+    
     <div class="marquee-container">
         <marquee behavior="scroll" direction="left">
             24/7 Access to Medical Records • Streamlined Appointments • Faster Patient Care • 

@@ -1,43 +1,81 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Doctors - Darwin HMS</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+  <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
-    body{ background:url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed; background-size:cover; color:white; height:100vh; }
+    body{
+      background:url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed;
+      background-size:cover;
+      color:white;
+      height:100vh;
+    }
     .overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.35); }
-    .content-box{ background:rgba(0,0,0,0.65); padding:20px; margin-top:30px; border-radius:12px; }
-    .back-btn{ position:absolute; left:30px; top:20px; padding:8px 16px; background:#4CAF50; color:white; border-radius:12px; text-decoration:none; }
+    .content-box{
+      background:rgba(0,0,0,0.65);
+      padding:30px;
+      margin-top:60px;    /* increased so title does NOT collide */
+      border-radius:12px;
+    }
+    .back-btn{
+      position:absolute;
+      left:30px;
+      top:20px;
+      padding:8px 16px;
+      background:#4CAF50;
+      color:white;
+      border-radius:12px;
+      text-decoration:none;
+    }
     .top-right-logout{ position:absolute; right:30px; top:20px; }
-    th, td { color: white; }
+    th, td { color:white; }
+    .title-center { text-align:center; margin-bottom:20px; }
   </style>
 </head>
+
 <body>
   <div class="overlay"></div>
   <div class="container position-relative">
+
+    
     <a class="back-btn" href="{{ url_for('patient.patient_dashboard') }}">← Back</a>
+
+    
     <a href="/logout" class="btn btn-danger top-right-logout">Logout</a>
 
     <div class="content-box">
-      <h2 class="mb-3">Doctors</h2>
 
+      
+      <h2 class="title-center">Doctors and Departments</h2>
+
+      
       <form method="GET" class="row g-2 mb-3" action="{{ url_for('patient.patient_doctors') }}">
         <div class="col-md-5">
-          <input name="name" class="form-control" placeholder="Search by name" value="{{ request.args.get('name','') }}">
+          <input name="name" class="form-control" placeholder="Search by name"
+                 value="{{ request.args.get('name','') }}">
         </div>
         <div class="col-md-5">
-          <input name="specialisation" class="form-control" placeholder="Search by specialisation" value="{{ request.args.get('specialisation','') }}">
+          <input name="specialisation" class="form-control" placeholder="Search by specialisation"
+                 value="{{ request.args.get('specialisation','') }}">
         </div>
         <div class="col-md-2">
           <button class="btn btn-primary w-100">Search</button>
         </div>
       </form>
 
+      
       <div class="table-responsive">
         <table class="table table-dark table-hover">
           <thead>
-            <tr><th>ID</th><th>Name</th><th>Age</th><th>Specialisation</th><th>Action</th></tr>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Experience (Years)</th>
+              <th>Specialisation</th>
+            </tr>
           </thead>
           <tbody>
             {% for d in doctors %}
@@ -45,10 +83,7 @@
               <td>{{ d.id }}</td>
               <td>{{ d.name }}</td>
               <td>{{ d.age }}</td>
-              <td>{{ d.specialisation }}</td>
-              <td>
-                <a class="btn btn-sm btn-success" href="{{ url_for('patient.patient_schedule_doctor', doctor_id=d.id) }}">Schedule</a>
-              </td>
+              <td>{{ d.department.name if d.department else 'N/A' }}</td>
             </tr>
             {% endfor %}
           </tbody>

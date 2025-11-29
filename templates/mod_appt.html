@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Appointments - Darwin HMS</title>
-
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
@@ -26,21 +27,21 @@
             border-radius: 15px;
             margin-top: 30px;
         }
-                .back-btn {
+        .back-btn {
             position: absolute;
             left: 30px;
             top: 20px;
             padding: 8px 16px;
-            background: #4CAF50;  /* soft soothing green */
+            background: #4CAF50;
             color: white;
             border: none;
-            border-radius: 12px; /* squirkle shape similar to logout button */
+            border-radius: 12px;
             font-weight: 500;
             text-decoration: none;
             transition: 0.2s;
         }
         .back-btn:hover {
-            background: #43a047; /* subtle darken on hover */
+            background: #43a047;
             transform: scale(1.05);
             color: white;
         }
@@ -60,36 +61,43 @@
 
     <div class="container">
 
-        <!-- BACK BUTTON -->
+        
         <a href="{{ url_for('web.admin_dashboard') }}" class="back-btn">
             ← Back
         </a>
 
-        <!-- LOGOUT -->
+        
         <a href="/logout" class="btn btn-danger logout-btn">Logout</a>
 
         <div class="content-box">
 
             <h1 class="text-center mb-4">Manage Appointments</h1>
 
-            <!-- TOP STATS STRIP -->
+            
             <div class="row text-center mb-4">
 
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <div class="p-3 bg-primary rounded">
-                        <h4>Total Appointments</h4>
+                        <h4>Total</h4>
                         <h2>{{ total_appointments }}</h2>
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <div class="p-3 bg-success rounded">
                         <h4>Completed</h4>
                         <h2>{{ completed_appointments }}</h2>
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-3">
+                    <div class="p-3 bg-danger rounded">
+                        <h4>Cancelled</h4>
+                        <h2>{{ cancelled_appointments }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
                     <div class="p-3 bg-warning rounded">
                         <h4>Upcoming</h4>
                         <h2>{{ upcoming_appointments }}</h2>
@@ -97,17 +105,18 @@
                 </div>
             </div>
 
-            <!-- TABLE TITLE -->
+            
             <h3 class="mb-3">Appointments List</h3>
 
-            <!-- APPOINTMENTS TABLE -->
+            
             <div class="table-responsive">
                 <table class="table table-dark table-bordered table-striped align-middle">
                     <thead>
                         <tr>
                             <th>Appointment ID</th>
-                            <th>Patient ID</th>
-                            <th>Doctor ID</th>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Specialisation</th>
                             <th>Date</th>
                             <th>Time</th>
                             <th>Status</th>
@@ -115,16 +124,26 @@
                     </thead>
 
                     <tbody>
-                        {% for appt in appointments %}
+                        {% for appt, doctor, patient, dept in appointments %}
                         <tr>
                             <td>{{ appt.id }}</td>
-                            <td>{{ appt.patient_id }}</td>
-                            <td>{{ appt.doctor_id }}</td>
+
+                            
+                            <td>{{ patient.name }} (ID:{{ patient.id }})</td>
+
+                            
+                            <td>{{ doctor.name }} (ID:{{ doctor.id }})</td>
+
+                            
+                            <td>{{ dept.name if dept else "" }}</td>
+
                             <td>{{ appt.date }}</td>
-                            <td>{{ appt.time }}</td>
+                            <td>{{ appt.time.strftime("%H:%M") }}</td>
 
                             {% if appt.status == "completed" %}
                                 <td class="text-success fw-bold">Completed</td>
+                            {% elif appt.status == "cancelled" %}
+                                <td class="text-danger fw-bold">Cancelled</td>
                             {% else %}
                                 <td class="text-warning fw-bold">Upcoming</td>
                             {% endif %}

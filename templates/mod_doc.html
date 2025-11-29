@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Doctors - Darwin HMS</title>
-
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
@@ -14,11 +16,13 @@
             background-size: cover;
             color: white;
         }
+
         .overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.35);
+            background: rgba(0, 0, 0, 0.35);
         }
+
         .content-box {
             position: relative;
             background: rgba(0, 0, 0, 0.65);
@@ -26,6 +30,7 @@
             border-radius: 15px;
             margin-top: 30px;
         }
+
         .logout-btn {
             position: absolute;
             right: 30px;
@@ -45,13 +50,15 @@
             text-decoration: none;
             transition: 0.2s;
         }
+
         .back-btn:hover {
             background: #43a047;
             transform: scale(1.05);
             color: white;
         }
 
-        th, td {
+        th,
+        td {
             color: white;
         }
 
@@ -68,19 +75,13 @@
 
     <div class="container">
 
-        <!-- BACK BUTTON -->
-        <a href="{{ url_for('web.admin_dashboard') }}" class="back-btn">
-            ← Back
-        </a>
-
-        <!-- LOGOUT BUTTON -->
+        <a href="{{ url_for('web.admin_dashboard') }}" class="back-btn">← Back</a>
         <a href="/logout" class="btn btn-danger logout-btn">Logout</a>
 
         <div class="content-box">
 
             <h1 class="text-center mb-4">Manage Doctors</h1>
 
-            <!-- TOP STATS -->
             <div class="row text-center mb-4">
                 <div class="col-md-6">
                     <div class="p-3 bg-primary rounded">
@@ -97,7 +98,6 @@
                 </div>
             </div>
 
-            <!-- PAGE TITLE + ADD BUTTON -->
             <div class="d-flex justify-content-between mb-3">
                 <h3 class="mb-0">Doctors List</h3>
 
@@ -106,25 +106,21 @@
                 </button>
             </div>
 
-            <!-- SEARCH BAR (IDENTICAL LAYOUT TO mod_pat.html) -->
             <form method="GET" action="/admin_dashboard/mod_doc" class="row mb-4">
 
                 <div class="col-md-4">
-                    <input type="text" name="id" class="form-control"
-                           placeholder="Search by Doctor ID"
-                           value="{{ request.args.get('id', '') }}">
+                    <input type="text" name="id" class="form-control" placeholder="Search by Doctor ID"
+                        value="{{ request.args.get('id', '') }}">
                 </div>
 
                 <div class="col-md-4">
-                    <input type="text" name="name" class="form-control"
-                           placeholder="Search by Name"
-                           value="{{ request.args.get('name', '') }}">
+                    <input type="text" name="name" class="form-control" placeholder="Search by Name"
+                        value="{{ request.args.get('name', '') }}">
                 </div>
 
                 <div class="col-md-4">
-                    <input type="text" name="specialisation" class="form-control"
-                           placeholder="Search by Specialisation"
-                           value="{{ request.args.get('specialisation', '') }}">
+                    <input type="text" name="specialisation" class="form-control" placeholder="Search by Specialisation"
+                        value="{{ request.args.get('specialisation', '') }}">
                 </div>
 
                 <div class="col-md-12 mt-3">
@@ -133,14 +129,13 @@
 
             </form>
 
-            <!-- DOCTORS TABLE -->
             <div class="table-responsive">
                 <table class="table table-dark table-bordered table-striped align-middle">
                     <thead>
                         <tr>
                             <th>ID</th>
                             <th>Name</th>
-                            <th>Age</th>
+                            <th>Experience (Years)</th>
                             <th>Username</th>
                             <th>Specialisation</th>
                             <th>Update</th>
@@ -158,80 +153,85 @@
                             <td>{{ doc.specialisation }}</td>
 
                             <td>
-                                <button class="btn btn-warning btn-sm"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#updateDoctorModal{{ doc.id }}">
-                                    Update
-                                </button>
+                                <button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#updateDoctorModal{{ doc.id }}">Update</button>
                             </td>
 
                             <td>
-                                <button class="btn btn-danger btn-sm"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#deleteDoctorModal{{ doc.id }}">
-                                    Blacklist
-                                </button>
+                                <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#deleteDoctorModal{{ doc.id }}">Blacklist</button>
                             </td>
                         </tr>
 
-                        <!-- UPDATE MODAL -->
+                        
                         <div class="modal fade" id="updateDoctorModal{{ doc.id }}" tabindex="-1">
                             <div class="modal-dialog">
-                                <form method="POST" action="/admin_dashboard/mod_doc/update/{{ doc.id }}">
-                                    <div class="modal-content">
+                                <div class="modal-content">
+
+                                    <form method="POST"
+                                        action="{{ url_for('web.mod_doc_update', doc_id=doc.id) }}">
+
                                         <div class="modal-header">
                                             <h5 class="modal-title">Update Doctor</h5>
                                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                                         </div>
 
                                         <div class="modal-body">
-
                                             <label>Name</label>
                                             <input class="form-control" name="name" value="{{ doc.name }}" required>
 
-                                            <label class="mt-2">Age</label>
-                                            <input class="form-control" type="number" name="age" value="{{ doc.age }}" required>
+                                            <label class="mt-2">Experience (Years)</label>
+                                            <input class="form-control" type="number" name="age"
+                                                value="{{ doc.age }}" required>
 
                                             <label class="mt-2">Specialisation</label>
-                                            <input class="form-control" name="specialisation" value="{{ doc.specialisation }}" required>
+                                            <input class="form-control" name="specialisation"
+                                                value="{{ doc.specialisation }}" required>
 
                                             <label class="mt-2">Username</label>
-                                            <input class="form-control" name="username" value="{{ doc.username }}" required>
-
+                                            <input class="form-control" name="username" value="{{ doc.username }}"
+                                                required>
                                         </div>
 
                                         <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                            <button type="button" class="btn btn-secondary"
+                                                data-bs-dismiss="modal">Cancel</button>
                                             <button type="submit" class="btn btn-warning">Update</button>
                                         </div>
 
-                                    </div>
-                                </form>
+                                    </form>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- DELETE MODAL -->
+                        
                         <div class="modal fade" id="deleteDoctorModal{{ doc.id }}" tabindex="-1">
-                            <div class="modal-dialog">
-                                <form method="POST" action="/admin_dashboard/mod_doc/delete/{{ doc.id }}">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title">Confirm Removal</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                        </div>
+                            <div class="modal-dialog modal-sm">
+                                <div class="modal-content">
 
-                                        <div class="modal-body">
-                                            This action is <strong>irreversible</strong>.<br>
-                                            Are you sure you want to blacklist Dr. <b>{{ doc.name }}</b>?
-                                        </div>
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Confirm Blacklist</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
 
-                                        <div class="modal-footer">
-                                            <button class="btn btn-secondary" data-bs-dismiss="modal">No</button>
-                                            <button class="btn btn-danger" type="submit">Yes, Blacklist</button>
-                                        </div>
+                                    <div class="modal-body">
+                                        Are you sure you want to blacklist
+                                        <strong>{{ doc.name }}</strong> (ID: {{ doc.id }})?
+                                    </div>
+
+                                    <div class="modal-footer">
+
+                                        <button type="button" class="btn btn-secondary"
+                                            data-bs-dismiss="modal">No</button>
+
+                                        <form method="POST"
+                                            action="{{ url_for('web.mod_doc_delete', doc_id=doc.id) }}">
+                                            <button type="submit" class="btn btn-danger">Yes, Blacklist</button>
+                                        </form>
 
                                     </div>
-                                </form>
+
+                                </div>
                             </div>
                         </div>
 
@@ -244,11 +244,12 @@
 
     </div>
 
-    <!-- ADD DOCTOR MODAL -->
+    
     <div class="modal fade" id="addDoctorModal" tabindex="-1">
         <div class="modal-dialog">
-            <form method="POST" action="/admin_dashboard/mod_doc/add">
-                <div class="modal-content">
+            <div class="modal-content">
+
+                <form method="POST" action="{{ url_for('web.mod_doc_add') }}">
 
                     <div class="modal-header">
                         <h5 class="modal-title">Add New Doctor</h5>
@@ -256,11 +257,10 @@
                     </div>
 
                     <div class="modal-body">
-
                         <label>Name</label>
                         <input class="form-control" name="name" required>
 
-                        <label class="mt-2">Age</label>
+                        <label class="mt-2">Experience (Years)</label>
                         <input class="form-control" type="number" name="age" required>
 
                         <label class="mt-2">Specialisation</label>
@@ -271,20 +271,21 @@
 
                         <label class="mt-2">Password</label>
                         <input class="form-control" type="password" name="password" required>
-
                     </div>
 
                     <div class="modal-footer">
-                        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button class="btn btn-success" type="submit">Add Doctor</button>
+                        <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Add Doctor</button>
                     </div>
 
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
+
 </html>

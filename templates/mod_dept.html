@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Departments - Darwin HMS</title>
-
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
@@ -94,19 +95,19 @@
 
 <div class="container">
 
-    <!-- BACK BUTTON -->
+    
     <a href="{{ url_for('web.admin_dashboard') }}" class="back-btn">
         ← Back
     </a>
 
-    <!-- LOGOUT BUTTON -->
+    
     <a href="/logout" class="btn btn-danger logout-btn">Logout</a>
 
     <div class="content-box">
 
         <h1 class="text-center mb-4">Manage Departments</h1>
 
-        <!-- TOP STATS -->
+        
         <div class="row text-center mb-4">
             <div class="col-md-6">
                 <div class="top-box bg-total-doctors">
@@ -123,7 +124,7 @@
             </div>
         </div>
 
-        <!-- SEARCH BAR -->
+        
         <form method="GET" action="/admin_dashboard/mod_dept" class="row mb-4">
             <div class="col-md-10">
                 <input type="text" name="search" class="form-control" placeholder="Search department" value="{{ request.args.get('search', '') }}">
@@ -133,7 +134,7 @@
             </div>
         </form>
 
-        <!-- DEPARTMENTS TABLE -->
+        
         <div class="table-box table-responsive">
             <table class="table table-dark table-striped table-bordered table-hover align-middle">
                 <thead>

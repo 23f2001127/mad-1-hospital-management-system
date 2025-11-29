@@ -1,16 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="utf-8" />
 <title>Diagnosis - Darwin HMS</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+<link rel="shortcut icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
 <style>
-  body{ background:url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed; background-size:cover; color:white; height:100vh; }
-  .overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.35); }
-  .box{ background:rgba(0,0,0,0.65); padding:20px; border-radius:12px; margin-top:40px; }
-  .back-btn{ position:absolute; left:30px; top:20px; background:#4CAF50; padding:8px 16px; border-radius:12px; color:white; text-decoration:none; }
+  body{
+    background:url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed;
+    background-size:cover;
+    color:white;
+    height:100vh;
+  }
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.35);
+  }
+
+  /* Push box down below button */
+  .box{
+    background:rgba(0,0,0,0.65);
+    padding:25px;
+    border-radius:12px;
+    margin-top:80px; /* ⬅ Increased so heading inside box doesn't clash */
+  }
+
+  .back-btn{
+    position:absolute;
+    left:30px;
+    top:20px;
+    background:#4CAF50;
+    padding:8px 16px;
+    border-radius:12px;
+    color:white;
+    text-decoration:none;
+  }
+
+  .title{
+    text-align:center;
+    font-size:2rem;
+    font-weight:600;
+    margin-bottom:20px;
+  }
 </style>
 </head>
+
 <body>
 <div class="overlay"></div>
 <div class="container position-relative">
@@ -18,7 +54,8 @@
 <a href="{{ url_for('doctor.doctor_past') }}" class="back-btn">← Back</a>
 
 <div class="box">
-  <h2>Diagnosis</h2>
+  <h2 class="title">Diagnosis</h2>
+
   <h5>Appointment ID: {{ appointment.id }}</h5>
   <hr>
   <p style="white-space:pre-wrap;">{{ diagnosis }}</p>
